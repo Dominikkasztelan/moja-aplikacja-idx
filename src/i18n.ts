@@ -14,6 +14,21 @@ i18n
     resources: {
       en: {
         translation: {
+          home: {
+            title: 'Home',
+          },
+          favorites: {
+            title: 'Favorites',
+            description: 'Your favorite word categories in one place.',
+            empty: {
+              title: 'No Favorite Categories',
+              description: 'Add categories to your favorites to see them here.',
+            },
+          },
+          categories: {
+            title: 'Categories',
+            description: 'Browse all available word categories.',
+          },
           settings: {
             title: 'Settings',
             description: 'Manage your account and app settings.',
@@ -52,15 +67,30 @@ i18n
       },
       pl: {
         translation: {
+          home: {
+            title: 'Dom',
+          },
+          favorites: {
+            title: 'Ulubione',
+            description: 'Twoje ulubione kategorie słówek w jednym miejscu.',
+            empty: {
+              title: 'Brak ulubionych kategorii',
+              description: 'Dodaj kategorie do ulubionych, aby zobaczyć je tutaj.',
+            },
+          },
+          categories: {
+            title: 'Kategorie',
+            description: 'Przeglądaj wszystkie dostępne kategorie słówek.',
+          },
           settings: {
             title: 'Ustawienia',
-            description: 'Zarządzaj ustawieniami konta i aplikacji.',
+            description: 'Zarządzaj swoim kontem i ustawieniami aplikacji.',
             account: {
               title: 'Konto',
               username: 'Nazwa użytkownika',
-              usernameValue: 'Twoja nazwa użytkownika',
-              email: 'E-mail',
-              emailValue: 'twój.email@example.com',
+              usernameValue: 'TwojaNazwa',
+              email: 'Email',
+              emailValue: 'twoj.email@example.com',
               editProfile: 'Edytuj profil'
             },
             notifications: {

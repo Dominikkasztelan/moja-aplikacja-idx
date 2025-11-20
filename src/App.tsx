@@ -4,11 +4,14 @@ import MobileNavigation from "./components/MobileNavigation";
 import GlobalChat from "./components/GlobalChat";
 import TopBanners from "./components/TopBanners";
 import RecentWins from "./components/RecentWins";
-import VocabularySections from "./components/VocabularySections";
 import Settings from "./components/Settings";
+import AllWords from "./components/AllWords";
+import Favorites from "./components/Favorites";
+import Categories from "./components/Categories";
 import { ScrollArea } from "./components/ui/scroll-area";
-import i18n from "./i18n"; // Import i18n
+import i18n from "./i18n";
 import { I18nextProvider } from "react-i18next";
+import VocabularySections from "./components/VocabularySections";
 
 function MainContent() {
   return (
@@ -17,7 +20,7 @@ function MainContent() {
       <RecentWins />
       <VocabularySections />
     </>
-  );
+  )
 }
 
 export default function App() {
@@ -44,6 +47,9 @@ export default function App() {
                     <Routes>
                       <Route path="/" element={<MainContent />} />
                       <Route path="/settings" element={<Settings />} />
+                      <Route path="/all-words" element={<AllWords />} />
+                      <Route path="/favorites" element={<Favorites />} />
+                      <Route path="/categories" element={<Categories />} />
                     </Routes>
                   </div>
                 </ScrollArea>

@@ -16,15 +16,15 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
 export default function NavigationSidebar() {
   const location = useLocation();
   const menuItems = [
-    { icon: Home, label: "Home", path: "/" },
-    { icon: BookOpen, label: "All Words", path: "/words" },
-    { icon: Star, label: "Favorites", path: "/favorites" },
-    { icon: Sparkles, label: "Practice", path: "/practice" },
-    { icon: Trophy, label: "Achievements", path: "/achievements" },
-    { icon: Layers, label: "Categories", path: "/categories" },
-    { icon: BarChart3, label: "Statistics", path: "/statistics" },
-    { icon: Users, label: "Community", path: "/community" },
-    { icon: Settings, label: "Settings", path: "/settings" },
+    { icon: Home, label: "Dom", path: "/" },
+    { icon: BookOpen, label: "Wszystkie słowa", path: "/all-words" },
+    { icon: Star, label: "Ulubione", path: "/favorites" },
+    { icon: Sparkles, label: "Praktyka", path: "/practice" },
+    { icon: Trophy, label: "Osiągnięcia", path: "/achievements" },
+    { icon: Layers, label: "Kategorie", path: "/categories" },
+    { icon: BarChart3, label: "Statystyka", path: "/statistics" },
+    { icon: Users, label: "Wspólnota", path: "/community" },
+    { icon: Settings, label: "Ustawienia", path: "/settings" },
   ];
 
   return (
