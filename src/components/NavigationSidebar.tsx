@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { 
   Home, 
   BookOpen, 
@@ -13,16 +14,17 @@ import { Button } from "./ui/button";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
 
 export default function NavigationSidebar() {
+  const location = useLocation();
   const menuItems = [
-    { icon: Home, label: "Home", active: true },
-    { icon: BookOpen, label: "All Words" },
-    { icon: Star, label: "Favorites" },
-    { icon: Sparkles, label: "Practice" },
-    { icon: Trophy, label: "Achievements" },
-    { icon: Layers, label: "Categories" },
-    { icon: BarChart3, label: "Statistics" },
-    { icon: Users, label: "Community" },
-    { icon: Settings, label: "Settings" },
+    { icon: Home, label: "Home", path: "/" },
+    { icon: BookOpen, label: "All Words", path: "/words" },
+    { icon: Star, label: "Favorites", path: "/favorites" },
+    { icon: Sparkles, label: "Practice", path: "/practice" },
+    { icon: Trophy, label: "Achievements", path: "/achievements" },
+    { icon: Layers, label: "Categories", path: "/categories" },
+    { icon: BarChart3, label: "Statistics", path: "/statistics" },
+    { icon: Users, label: "Community", path: "/community" },
+    { icon: Settings, label: "Settings", path: "/settings" },
   ];
 
   return (
@@ -47,20 +49,23 @@ export default function NavigationSidebar() {
         <div className="space-y-2">
           {menuItems.map((item, index) => {
             const Icon = item.icon;
+            const isActive = location.pathname === item.path;
             return (
               <Tooltip key={index}>
                 <TooltipTrigger asChild>
-                  <Button
-                    variant={item.active ? "default" : "ghost"}
-                    className={`w-full justify-start gap-3 h-12 ${
-                      item.active 
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90" 
-                        : "text-muted-foreground hover:text-foreground hover:!bg-[#2A2A35]"
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
-                    {item.label}
-                  </Button>
+                  <Link to={item.path} className="w-full">
+                    <Button
+                      variant={isActive ? "default" : "ghost"}
+                      className={`w-full justify-start gap-3 h-12 ${
+                        isActive
+                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                          : "text-muted-foreground hover:text-foreground hover:!bg-[#2A2A35]"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                      {item.label}
+                    </Button>
+                  </Link>
                 </TooltipTrigger>
                 <TooltipContent>{item.label}</TooltipContent>
               </Tooltip>
