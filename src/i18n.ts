@@ -9,7 +9,7 @@ i18n
     debug: true,
     fallbackLng: 'en',
     interpolation: {
-      escapeValue: false, 
+      escapeValue: false,
     },
     resources: {
       en: {
@@ -32,6 +32,27 @@ i18n
           allWords: {
             title: 'All Words',
             description: 'Browse and learn from a comprehensive list of word categories.'
+          },
+          achievements: {
+            pageTitle: 'Achievements',
+            pageDescription: 'Track your progress and unlock new milestones.',
+            progress: 'Progress',
+            unlocked: 'UNLOCKED!',
+            sections: {
+              words: 'Word Learning',
+              categories: 'Category Completion',
+              mastery: 'Mastery & Perfection',
+            },
+            words10: { title: 'First Steps', description: 'Learn 10 new words.' },
+            words50: { title: 'Word Enthusiast', description: 'Learn 50 new words.' },
+            words100: { title: 'Word Master', description: 'Learn 100 new words.' },
+            words500: { title: 'Lexicon Legend', description: 'Learn 500 new words.' },
+            category1: { title: 'Explorer', description: 'Complete your first category.' },
+            category5: { title: 'Adventurer', description: 'Complete 5 different categories.' },
+            category10: { title: 'Conqueror', description: 'Complete 10 different categories.' },
+            masterBeginner: { title: 'Beginner\'s Luck', description: 'Master a beginner level category.' },
+            masterAdvanced: { title: 'Brainiac', description: 'Master an advanced level category.' },
+            perfectScore: { title: 'Perfectionist', description: 'Get a perfect score in 10 quizzes.' },
           },
           settings: {
             title: 'Settings',
@@ -89,6 +110,27 @@ i18n
           allWords: {
             title: 'Wszystkie słówka',
             description: 'Przeglądaj i ucz się z obszernej listy kategorii słówek.'
+          },
+          achievements: {
+            pageTitle: 'Osiągnięcia',
+            pageDescription: 'Śledź swoje postępy i odblokowuj nowe kamienie milowe.',
+            progress: 'Postęp',
+            unlocked: 'ODBLOKOWANO!',
+            sections: {
+              words: 'Nauka słówek',
+              categories: 'Ukończenie kategorii',
+              mastery: 'Mistrzostwo i doskonałość',
+            },
+            words10: { title: 'Pierwsze kroki', description: 'Naucz się 10 nowych słówek.' },
+            words50: { title: 'Entuzjasta Słówek', description: 'Naucz się 50 nowych słówek.' },
+            words100: { title: 'Mistrz Słówek', description: 'Naucz się 100 nowych słówek.' },
+            words500: { title: 'Legenda Leksykonu', description: 'Naucz się 500 nowych słówek.' },
+            category1: { title: 'Odkrywca', description: 'Ukończ swoją pierwszą kategorię.' },
+            category5: { title: 'Podróżnik', description: 'Ukończ 5 różnych kategorii.' },
+            category10: { title: 'Zdobywca', description: 'Ukończ 10 różnych kategorii.' },
+            masterBeginner: { title: 'Szczęście początkującego', description: 'Opanuj kategorię na poziomie początkującym.' },
+            masterAdvanced: { title: 'Mózgowiec', description: 'Opanuj kategorię na poziomie zaawansowanym.' },
+            perfectScore: { title: 'Perfekcjonista', description: 'Zdobądź doskonały wynik w 10 quizach.' },
           },
           settings: {
             title: 'Ustawienia',
