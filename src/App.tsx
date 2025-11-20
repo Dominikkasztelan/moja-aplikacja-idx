@@ -11,14 +11,14 @@ import Categories from "./components/Categories";
 import { ScrollArea } from "./components/ui/scroll-area";
 import i18n from "./i18n";
 import { I18nextProvider } from "react-i18next";
-import VocabularySections from "./components/VocabularySections";
+import CategoryPage from "./components/CategoryPage";
 
 function MainContent() {
   return (
     <>
       <TopBanners />
       <RecentWins />
-      <VocabularySections />
+      <AllWords />
     </>
   )
 }
@@ -50,6 +50,7 @@ export default function App() {
                       <Route path="/all-words" element={<AllWords />} />
                       <Route path="/favorites" element={<Favorites />} />
                       <Route path="/categories" element={<Categories />} />
+                      <Route path="/category/:id" element={<CategoryPage />} />
                     </Routes>
                   </div>
                 </ScrollArea>

@@ -29,6 +29,10 @@ i18n
             title: 'Categories',
             description: 'Browse all available word categories.',
           },
+          allWords: {
+            title: 'All Words',
+            description: 'Browse and learn from a comprehensive list of word categories.'
+          },
           settings: {
             title: 'Settings',
             description: 'Manage your account and app settings.',
@@ -81,6 +85,10 @@ i18n
           categories: {
             title: 'Kategorie',
             description: 'Przeglądaj wszystkie dostępne kategorie słówek.',
+          },
+          allWords: {
+            title: 'Wszystkie słówka',
+            description: 'Przeglądaj i ucz się z obszernej listy kategorii słówek.'
           },
           settings: {
             title: 'Ustawienia',
