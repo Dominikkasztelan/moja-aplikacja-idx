@@ -1,18 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from "./ui/button";
-import { Switch } from "./ui/switch";
-import { Separator } from "./ui/separator";
-import {
-    Bell,
-    User,
-    Palette,
-    Shield,
-    HelpCircle
-} from "lucide-react";
-import { Card } from "./ui/card"
+import { Bell, User, Palette, Shield, HelpCircle } from "lucide-react";
+import { Card } from "./ui/card";
+import ThemeSwitch from "./ui/ThemeSwitch";
+import StyledSwitch from "./ui/StyledSwitch";
+import { useState } from "react";
 
 export default function Settings() {
     const { t, i18n } = useTranslation();
+    const [pushNotifications, setPushNotifications] = useState(false);
+    const [emailNotifications, setEmailNotifications] = useState(true);
 
     const toggleLanguage = () => {
         const newLang = i18n.language.startsWith('en') ? 'pl' : 'en';
@@ -50,11 +47,11 @@ export default function Settings() {
                     </div>
                     <div className="flex flex-col items-center space-y-2">
                         <p className="font-medium">{t('settings.notifications.push')}</p>
-                        <Switch id="push-notifications" />
+                        <StyledSwitch id="push-notifications" checked={pushNotifications} onChange={setPushNotifications} />
                     </div>
                     <div className="flex flex-col items-center space-y-2">
                         <p className="font-medium">{t('settings.notifications.email')}</p>
-                        <Switch id="email-notifications" checked />
+                        <StyledSwitch id="email-notifications" checked={emailNotifications} onChange={setEmailNotifications} />
                     </div>
                 </div>
             </Card>
@@ -67,7 +64,7 @@ export default function Settings() {
                     </div>
                     <div className="flex flex-col items-center space-y-2">
                         <p className="font-medium">{t('settings.appearance.darkMode')}</p>
-                        <Switch id="dark-mode" checked />
+                        <ThemeSwitch />
                     </div>
                     <p className="font-medium">{t('settings.appearance.language')}</p>
                     <p className="text-muted-foreground">{i18n.language.startsWith('en') ? 'English' : 'Polski'}</p>
