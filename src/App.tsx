@@ -13,6 +13,7 @@ import { ScrollArea } from "./components/ui/scroll-area";
 import i18n from "./i18n";
 import { I18nextProvider } from "react-i18next";
 import CategoryPage from "./components/CategoryPage";
+import { useTheme } from "./contexts/ThemeContext";
 
 function MainContent() {
   return (
@@ -25,10 +26,12 @@ function MainContent() {
 }
 
 export default function App() {
+  const { theme } = useTheme();
+
   return (
     <Router>
       <I18nextProvider i18n={i18n}>
-        <div className="dark min-h-screen bg-background text-foreground">
+        <div className={`${theme} min-h-screen bg-background text-foreground`}>
           <div className="flex flex-col h-screen">
             {/* Mobile Navigation - visible only on small screens */}
             <div className="lg:hidden">
