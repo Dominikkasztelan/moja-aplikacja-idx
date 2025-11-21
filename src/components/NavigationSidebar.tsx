@@ -59,7 +59,7 @@ export default function NavigationSidebar() {
                       className={`w-full justify-start gap-3 h-12 ${
                         isActive
                           ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "text-muted-foreground hover:text-foreground hover:!bg-[#2A2A35]"
+                          : "text-muted-foreground hover:text-foreground hover:!bg-gray-200 dark:hover:!bg-[#2A2A35]"
                       }`}
                     >
                       <Icon className="w-5 h-5" />
