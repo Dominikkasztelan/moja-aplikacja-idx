@@ -1,12 +1,12 @@
 import React from "react";
-import { MessageCircle, Facebook, LucideIcon } from "lucide-react";
+import { FaDiscord, FaFacebook } from "react-icons/fa";
 
 // --- 1. Definicja Komponentu Pojedynczej Karty ---
 interface SocialCardProps {
   title: string;
   description: string;
   href: string;
-  icon: LucideIcon;
+  icon: React.ElementType;
   darkColorBg: string; // Kolor tła TYLKO dla trybu ciemnego
   darkColorShadow: string; // Cień TYLKO dla trybu ciemnego
   className?: string; // Dodajemy className do propsów
@@ -38,8 +38,8 @@ function SocialCard({
         className={`${commonLinkClasses} ${heightClasses} bg-card border hover:shadow-lg dark:hidden text-center`}
       >
         {/* Ikona */}
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
-          <Icon className="h-6 w-6 text-primary" />
+        <div className="flex h-48 w-48 shrink-0 items-center justify-center rounded-full bg-primary/10">
+          <Icon className="h-24 w-24 text-primary" />
         </div>
         {/* Tekst */}
         <div className="text-center">
@@ -58,8 +58,8 @@ function SocialCard({
         className={`${commonLinkClasses} ${heightClasses} ${darkColorBg} ${darkColorShadow} hidden dark:flex text-center`}
       >
         {/* Ikona */}
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-          <Icon className="h-6 w-6 text-white" />
+        <div className="flex h-48 w-48 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
+          <Icon className="h-24 w-24 text-white" />
         </div>
         {/* Tekst */}
         <div className="text-center">
@@ -86,7 +86,7 @@ const Community: React.FC = () => {
           title="Serwer Discord"
           description="Rozmawiaj na żywo i ucz się z innymi"
           href="https://discord.gg/"
-          icon={MessageCircle}
+          icon={FaDiscord}
           darkColorBg="bg-[#5865F2]"
           darkColorShadow="hover:shadow-[#5865F2]/50"
           className="flex-1"
@@ -95,7 +95,7 @@ const Community: React.FC = () => {
           title="Grupa Facebook"
           description="Dziel się materiałami i pytaj"
           href="https://facebook.com/"
-          icon={Facebook}
+          icon={FaFacebook}
           darkColorBg="bg-[#1877F2]"
           darkColorShadow="hover:shadow-[#1877F2]/50"
           className="flex-1"

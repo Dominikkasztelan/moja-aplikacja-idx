@@ -1,4 +1,5 @@
-import { Facebook, MessageSquare, ArrowRight } from "lucide-react";
+import { Facebook, ArrowRight } from "lucide-react";
+import { FaDiscord } from "react-icons/fa";
 
 export default function CommunityLinks() {
   return (
@@ -23,7 +24,7 @@ export default function CommunityLinks() {
           className="group bg-[#4F46E5] text-white rounded-lg p-6 flex items-center gap-6 transition-colors hover:bg-[#1D4ED8]"
         >
           <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
-            <MessageSquare className="w-7 h-7 text-white" />
+            <FaDiscord className="w-7 h-7 text-white" />
           </div>
           <div className="flex-1">
             <h3 className="text-lg font-semibold">Serwer Discord</h3>
