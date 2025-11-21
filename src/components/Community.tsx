@@ -1,6 +1,5 @@
 import React from "react";
-import { MessageCircle, Facebook, ArrowRight, LucideIcon } from "lucide-react";
-import { useTheme } from "../contexts/ThemeContext";
+import { MessageCircle, Facebook, LucideIcon } from "lucide-react";
 
 // --- 1. Definicja Komponentu Pojedynczej Karty ---
 interface SocialCardProps {
@@ -8,8 +7,9 @@ interface SocialCardProps {
   description: string;
   href: string;
   icon: LucideIcon;
-  colorBg: string; // Używane tylko w trybie ciemnym
-  colorShadow: string; // Używane tylko w trybie ciemnym
+  darkColorBg: string; // Kolor tła TYLKO dla trybu ciemnego
+  darkColorShadow: string; // Cień TYLKO dla trybu ciemnego
+  className?: string; // Dodajemy className do propsów
 }
 
 function SocialCard({
@@ -17,61 +17,57 @@ function SocialCard({
   description,
   href,
   icon: Icon,
-  colorBg,
-  colorShadow,
+  darkColorBg,
+  darkColorShadow,
+  className = "",
 }: SocialCardProps) {
-  const { theme } = useTheme();
-  const isDarkMode = theme === 'dark';
+  // Zmieniono układ na flex-col, aby wyśrodkować zawartość w pionie
+  const commonLinkClasses =
+    "group relative flex flex-col justify-center items-center w-full max-w-xl gap-4 overflow-hidden rounded-xl transition-all duration-300 ease-out hover:-translate-y-1";
+
+  // Podwojono wysokość przez zmianę py-12 na py-24
+  const heightClasses = "px-4 py-24";
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group relative flex w-full max-w-xl items-center gap-4 overflow-hidden rounded-xl p-4 transition-all duration-300 ease-out hover:-translate-y-1 ${
-        isDarkMode
-          ? `${colorBg} ${colorShadow}`
-          : 'bg-card border hover:shadow-lg'
-      }`}
-    >
-      {/* Kontener ikony */}
-      <div
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
-          isDarkMode ? 'bg-white/20' : 'bg-primary/10'
-        } backdrop-blur-sm`}
+    <div className={className}>
+      {/* === WERSJA DLA TRYBU JASNEGO === */}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${commonLinkClasses} ${heightClasses} bg-card border hover:shadow-lg dark:hidden text-center`}
       >
-        <Icon
-          className={`h-6 w-6 ${
-            isDarkMode ? 'text-white' : 'text-primary'
-          }`}
-        />
-      </div>
+        {/* Ikona */}
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
+          <Icon className="h-6 w-6 text-primary" />
+        </div>
+        {/* Tekst */}
+        <div className="text-center">
+          <h4 className="text-lg font-bold leading-tight text-card-foreground">
+            {title}
+          </h4>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </div>
+      </a>
 
-      {/* Teksty */}
-      <div className="flex-1 text-left">
-        <h4
-          className={`text-lg font-bold leading-tight ${
-            isDarkMode ? 'text-white' : 'text-card-foreground'
-          }`}
-        >
-          {title}
-        </h4>
-        <p
-          className={`text-sm ${
-            isDarkMode ? 'text-white/80' : 'text-muted-foreground'
-          }`}
-        >
-          {description}
-        </p>
-      </div>
-
-      {/* Ikona strzałki */}
-      <ArrowRight
-        className={`mr-2 h-6 w-6 -translate-x-4 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${
-          isDarkMode ? 'text-white' : 'text-card-foreground'
-        }`}
-      />
-    </a>
+      {/* === WERSJA DLA TRYBU CIEMNEGO === */}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${commonLinkClasses} ${heightClasses} ${darkColorBg} ${darkColorShadow} hidden dark:flex text-center`}
+      >
+        {/* Ikona */}
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
+          <Icon className="h-6 w-6 text-white" />
+        </div>
+        {/* Tekst */}
+        <div className="text-center">
+          <h4 className="text-lg font-bold leading-tight text-white">{title}</h4>
+          <p className="text-sm text-white/80">{description}</p>
+        </div>
+      </a>
+    </div>
   );
 }
 
@@ -84,29 +80,29 @@ const Community: React.FC = () => {
         <p className="text-muted-foreground">Znajdź nas w social mediach</p>
       </div>
 
-      {/* Kontener na karty - ułożone jedna pod drugą z odstępem */}
-      <div className="flex flex-col gap-4">
-        {/* Karta Discord */}
+      {/* Kontener na karty */}
+      <div className="flex flex-row gap-4">
         <SocialCard
           title="Serwer Discord"
           description="Rozmawiaj na żywo i ucz się z innymi"
-          href="https://discord.gg/" // <-- Tu wpisz swój link
+          href="https://discord.gg/"
           icon={MessageCircle}
-          colorBg="bg-[#5865F2]"
-          colorShadow="hover:shadow-[#5865F2]/50"
+          darkColorBg="bg-[#5865F2]"
+          darkColorShadow="hover:shadow-[#5865F2]/50"
+          className="flex-1"
         />
-
-        {/* Karta Facebook */}
         <SocialCard
           title="Grupa Facebook"
           description="Dziel się materiałami i pytaj"
-          href="https://facebook.com/" // <-- Tu wpisz swój link
+          href="https://facebook.com/"
           icon={Facebook}
-          colorBg="bg-[#1877F2]"
-          colorShadow="hover:shadow-[#1877F2]/50"
+          darkColorBg="bg-[#1877F2]"
+          darkColorShadow="hover:shadow-[#1877F2]/50"
+          className="flex-1"
         />
       </div>
     </div>
   );
 };
+
 export default Community;
