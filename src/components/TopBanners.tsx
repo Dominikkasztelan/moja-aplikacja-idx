@@ -1,8 +1,19 @@
 import { Button } from "./ui/button";
 import { Target, Sparkles } from "lucide-react";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
+import { useContinueLearning } from "../hooks/useContinueLearning";
+
+// Przykładowe dane kategorii. W docelowej aplikacji te dane pochodziłyby z API lub stanu aplikacji.
+const categories = [
+  { id: '1', slug: 'podroze', progress: 80, lastActivity: '2024-07-22T10:00:00Z' },
+  { id: '2', slug: 'jedzenie', progress: 100, lastActivity: '2024-07-23T12:00:00Z' },
+  { id: '3', slug: 'praca', progress: 50, lastActivity: '2024-07-21T08:00:00Z' },
+  { id: '4', slug: 'rodzina', progress: 100, lastActivity: '2024-07-20T15:00:00Z' },
+];
 
 export default function TopBanners() {
+  const { handleContinueLearning } = useContinueLearning();
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
       {/* Baner celu dziennego (Akcja główna) */}
@@ -23,7 +34,10 @@ export default function TopBanners() {
           <p className="text-muted-foreground mb-4">
             You're almost there! Complete 2 more words to reach your daily goal
           </p>
-          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button 
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
+            onClick={() => handleContinueLearning(categories)}
+          >
             Continue Learning
           </Button>
         </div>
