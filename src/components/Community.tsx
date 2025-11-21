@@ -1,5 +1,6 @@
 import React from "react";
 import { FaDiscord, FaFacebook } from "react-icons/fa";
+import Forum from "./Forum"; // Importujemy komponent Forum
 
 // --- 1. Definicja Komponentu Pojedynczej Karty ---
 interface SocialCardProps {
@@ -101,6 +102,10 @@ const Community: React.FC = () => {
           className="flex-1"
         />
       </div>
+      
+      {/* Dodajemy komponent Forum poniżej kart */}
+      <Forum />
+
     </div>
   );
 };
