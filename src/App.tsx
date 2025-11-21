@@ -9,6 +9,8 @@ import AllWords from "./components/AllWords";
 import Favorites from "./components/Favorites";
 import Categories from "./components/Categories";
 import Achievements from "./components/Achievements";
+import Statistics from "./components/Statistics";
+import Community from "./components/Community";
 import { ScrollArea } from "./components/ui/scroll-area";
 import i18n from "./i18n";
 import { I18nextProvider } from "react-i18next";
@@ -55,6 +57,8 @@ export default function App() {
                       <Route path="/favorites" element={<Favorites />} />
                       <Route path="/categories" element={<Categories />} />
                       <Route path="/achievements" element={<Achievements />} />
+                      <Route path="/statistics" element={<Statistics />} />
+                      <Route path="/community" element={<Community />} />
                       <Route path="/category/:id" element={<CategoryPage />} />
                     </Routes>
                   </div>
