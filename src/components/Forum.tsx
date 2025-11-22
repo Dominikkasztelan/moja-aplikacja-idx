@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Button } from "@/components/ui/button";
 
 interface Comment {
   id: number;
@@ -68,12 +69,13 @@ const Forum: React.FC = () => {
         />
         
         <div className="mt-2 flex justify-end">
-          <button 
+          <Button 
             onClick={handleAddComment}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition-colors"
+            variant="ghost"
+            className="dark:text-white"
           >
             Dodaj komentarz
-          </button>
+          </Button>
         </div>
       </div>
 
