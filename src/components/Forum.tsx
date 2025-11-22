@@ -1,40 +1,54 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface Comment {
   id: number;
-  username: string; // W prawdziwej apce to przyjdzie z logowania
+  username: string; 
   date: string;
   content: string;
   rating?: number;
 }
 
 const Forum: React.FC = () => {
-  // 1. STAN: Tutaj przechowujemy treść, którą wpisuje użytkownik
   const [newCommentText, setNewCommentText] = useState("");
 
-  // 2. STAN: Tutaj jest nasza lista komentarzy (zaczynamy od kilku przykładowych)
-  const [comments, setComments] = useState<Comment[]>([
-    { id: 1, username: 'joannadlug', date: '09 lis 2025', content: 'jak mozna zmienic stopien zaawansowania?' },
-    { id: 2, username: 'lena_zielona', date: '02 paź 2025', content: 'extra lepszej nauki angielskiego nie widziałam polecam' },
-  ]);
+  // 1. ZMIANA: Inicjalizacja stanu z localStorage
+  // Używamy funkcji w useState, aby odczyt z localStorage wykonał się tylko raz, przy pierwszym renderowaniu.
+  const [comments, setComments] = useState<Comment[]>(() => {
+    try {
+      const savedComments = localStorage.getItem('forumComments');
+      if (savedComments) {
+        return JSON.parse(savedComments); // Jeśli są zapisane komentarze, wczytaj je
+      }
+    } catch (error) {
+      console.error("Failed to parse comments from localStorage", error);
+    }
+    // Jeśli nic nie ma w localStorage, użyj domyślnej listy
+    return [
+      { id: 1, username: 'joannadlug', date: '09 lis 2025', content: 'jak mozna zmienic stopien zaawansowania?' },
+      { id: 2, username: 'lena_zielona', date: '02 paź 2025', content: 'extra lepszej nauki angielskiego nie widziałam polecam' },
+    ];
+  });
 
-  // 3. FUNKCJA: Co się dzieje po kliknięciu "Dodaj komentarz"
+  // 2. ZMIANA: Zapisywanie komentarzy do localStorage po każdej zmianie
+  // Ten hook uruchomi się za każdym razem, gdy stan `comments` się zmieni.
+  useEffect(() => {
+    localStorage.setItem('forumComments', JSON.stringify(comments));
+  }, [comments]); // Efekt jest zależny od stanu `comments`
+
   const handleAddComment = () => {
-    if (!newCommentText.trim()) return; // Nie dodawaj pustych
+    if (!newCommentText.trim()) return;
 
-    // Tworzymy nowy obiekt komentarza
     const newComment: Comment = {
-      id: Date.now(), // Unikalne ID
-      username: "Ty (Gość)", // Tutaj normalnie byłby login zalogowanego użytkownika
+      id: Date.now(),
+      username: "Ty (Gość)",
       date: new Date().toLocaleDateString('pl-PL', { day: '2-digit', month: 'short', year: 'numeric' }),
       content: newCommentText,
-      rating: 0, // Domyślnie bez oceny
+      rating: 0,
     };
 
-    // Aktualizujemy listę: Nowy komentarz + Stare komentarze
+    // Ta linia nie zmienia się, ale teraz `useEffect` automatycznie zapisze nową listę
     setComments([newComment, ...comments]);
     
-    // Czyścimy pole tekstowe
     setNewCommentText("");
   };
 
@@ -42,7 +56,6 @@ const Forum: React.FC = () => {
     <div className="mt-8 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
       <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Forum dyskusyjne</h3>
 
-      {/* --- FORMULARZ DODAWANIA KOMENTARZA --- */}
       <div className="mb-8 bg-gray-50 dark:bg-gray-700 p-4 rounded-md">
         <h4 className="font-bold mb-2 text-gray-900 dark:text-white">Dodaj swoją opinię:</h4>
         
@@ -51,7 +64,7 @@ const Forum: React.FC = () => {
           rows={3}
           placeholder="Napisz coś..."
           value={newCommentText}
-          onChange={(e) => setNewCommentText(e.target.value)} // Aktualizuje stan podczas pisania
+          onChange={(e) => setNewCommentText(e.target.value)}
         />
         
         <div className="mt-2 flex justify-end">
@@ -64,7 +77,6 @@ const Forum: React.FC = () => {
         </div>
       </div>
 
-      {/* --- LISTA KOMENTARZY --- */}
       <div>
         <h4 className="font-bold mb-4 text-gray-900 dark:text-white">
             Komentarze ({comments.length})
@@ -73,7 +85,6 @@ const Forum: React.FC = () => {
         <div className="space-y-6">
           {comments.map((comment) => (
             <div key={comment.id} className="flex items-start space-x-4 border-b dark:border-gray-700 pb-4 last:border-0 animate-in fade-in slide-in-from-top-2 duration-300">
-               {/* Avatar / Nick */}
               <div className="w-32 flex-shrink-0">
                 <div className="flex flex-col">
                   <p className="font-bold text-gray-900 dark:text-white text-sm truncate">{comment.username}</p>
@@ -81,7 +92,6 @@ const Forum: React.FC = () => {
                 </div>
               </div>
               
-              {/* Treść */}
               <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
                 {comment.content}
               </p>
