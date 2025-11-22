@@ -12,29 +12,24 @@ interface Comment {
 const Forum: React.FC = () => {
   const [newCommentText, setNewCommentText] = useState("");
 
-  // 1. ZMIANA: Inicjalizacja stanu z localStorage
-  // Używamy funkcji w useState, aby odczyt z localStorage wykonał się tylko raz, przy pierwszym renderowaniu.
   const [comments, setComments] = useState<Comment[]>(() => {
     try {
       const savedComments = localStorage.getItem('forumComments');
       if (savedComments) {
-        return JSON.parse(savedComments); // Jeśli są zapisane komentarze, wczytaj je
+        return JSON.parse(savedComments);
       }
     } catch (error) {
       console.error("Failed to parse comments from localStorage", error);
     }
-    // Jeśli nic nie ma w localStorage, użyj domyślnej listy
     return [
       { id: 1, username: 'joannadlug', date: '09 lis 2025', content: 'jak mozna zmienic stopien zaawansowania?' },
       { id: 2, username: 'lena_zielona', date: '02 paź 2025', content: 'extra lepszej nauki angielskiego nie widziałam polecam' },
     ];
   });
 
-  // 2. ZMIANA: Zapisywanie komentarzy do localStorage po każdej zmianie
-  // Ten hook uruchomi się za każdym razem, gdy stan `comments` się zmieni.
   useEffect(() => {
     localStorage.setItem('forumComments', JSON.stringify(comments));
-  }, [comments]); // Efekt jest zależny od stanu `comments`
+  }, [comments]);
 
   const handleAddComment = () => {
     if (!newCommentText.trim()) return;
@@ -47,10 +42,15 @@ const Forum: React.FC = () => {
       rating: 0,
     };
 
-    // Ta linia nie zmienia się, ale teraz `useEffect` automatycznie zapisze nową listę
     setComments([newComment, ...comments]);
-    
     setNewCommentText("");
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleAddComment();
+    }
   };
 
   return (
@@ -66,6 +66,7 @@ const Forum: React.FC = () => {
           placeholder="Napisz coś..."
           value={newCommentText}
           onChange={(e) => setNewCommentText(e.target.value)}
+          onKeyDown={handleKeyPress}
         />
         
         <div className="mt-2 flex justify-end">
