@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 export default function NavigationSidebar() {
   const location = useLocation();
   const { t } = useTranslation();
+  const wordsLearnedCount = 342;
 
   const menuItems = [
     { icon: Home, label: t('sidebar.home'), path: "/" },
@@ -85,7 +86,9 @@ export default function NavigationSidebar() {
           </div>
           <div className="flex-1">
             <p className="font-medium">Anna Nowak</p>
-            <p className="text-sm text-muted-foreground">342 words learned</p>
+            <p className="text-sm text-muted-foreground">
+              {t('sidebar.user.wordsLearned', { count: wordsLearnedCount })}
+            </p>
           </div>
         </div>
       </div>

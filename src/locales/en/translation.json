@@ -153,7 +153,11 @@
     "categories": "Categories",
     "statistics": "Statistics",
     "community": "Community",
-    "settings": "Settings"
+    "settings": "Settings",
+    "user": {
+      "wordsLearned_one": "{{count}} word learned",
+      "wordsLearned_other": "{{count}} words learned"
+    }
   },
   "community": {
     "joinUs": "Join Us",
