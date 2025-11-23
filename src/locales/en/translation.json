@@ -266,5 +266,32 @@
       "title": "Perfect Score",
       "description": "Scored 100% in a quiz"
     }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Have questions or suggestions? Write to us!",
+    "name": "Your Name",
+    "email": "Email",
+    "topic": "Message Topic",
+    "message": "Message",
+    "placeholder": "Describe your case to us...",
+    "send": "Send Message",
+    "sendAnother": "Send Another",
+    "success": {
+      "title": "Message Sent!",
+      "desc": "We will get back to you as soon as possible."
+    },
+    "error": "An error occurred. Please try again later.",
+    "errors": {
+      "name": "Name must be at least 2 characters long",
+      "email": "Please enter a valid email address",
+      "message": "Message must be at least 10 characters long"
+    },
+    "topics": {
+      "general": "General Question",
+      "bug": "Bug Report",
+      "collab": "Collaboration",
+      "other": "Other"
+    }
   }
 }

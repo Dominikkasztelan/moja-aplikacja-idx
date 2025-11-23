@@ -226,36 +226,36 @@
       "description": "Rozmawiaj o swoich ulubionych dyscyplinach"
     }
   },
-    "startLearning": "Rozpocznij naukę",
-    "startLearningTooltip": "Rozpocznij naukę tej kategorii",
-    "mastered": "Opanowane",
-    "masteredTooltip": "Kategoria w pełni opanowana",
-    "new": "Nowa",
-    "newTooltip": "Nowa kategoria",
-    "beginner": "Początkujący",
-    "beginnerShort": "P",
-    "intermediate": "Średniozaawansowany",
-    "intermediateShort": "Ś",
-    "advanced": "Zaawansowany",
-    "advancedShort": "Z",
-    "words_one": "słowo",
-    "words_few": "słowa",
-    "words_many": "słów",
-    "removeFromFavorites": "Usuń z ulubionych",
-    "addToFavorites": "Dodaj do ulubionych",
-    "progress": "Postęp",
-    "statistics": {
-      "title": "Twoje Postępy",
-      "wordsToday": "Słowa dzisiaj",
-      "studyTime": "Czas nauki",
-      "dailyGoal": "Cel dzienny",
-      "goalDescription": "Twój dzienny cel nauki",
-      "hours_one": "{{count}} godzina",
-      "hours_few": "{{count}} godziny",
-      "hours_many": "{{count}} godzin",
-      "minutes_one": "{{count}} minuta",
-      "minutes_few": "{{count}} minuty",
-      "minutes_many": "{{count}} minut"
+  "startLearning": "Rozpocznij naukę",
+  "startLearningTooltip": "Rozpocznij naukę tej kategorii",
+  "mastered": "Opanowane",
+  "masteredTooltip": "Kategoria w pełni opanowana",
+  "new": "Nowa",
+  "newTooltip": "Nowa kategoria",
+  "beginner": "Początkujący",
+  "beginnerShort": "P",
+  "intermediate": "Średniozaawansowany",
+  "intermediateShort": "Ś",
+  "advanced": "Zaawansowany",
+  "advancedShort": "Z",
+  "words_one": "słowo",
+  "words_few": "słowa",
+  "words_many": "słów",
+  "removeFromFavorites": "Usuń z ulubionych",
+  "addToFavorites": "Dodaj do ulubionych",
+  "progress": "Postęp",
+  "statistics": {
+    "title": "Twoje Postępy",
+    "wordsToday": "Słowa dzisiaj",
+    "studyTime": "Czas nauki",
+    "dailyGoal": "Cel dzienny",
+    "goalDescription": "Twój dzienny cel nauki",
+    "hours_one": "{{count}} godzina",
+    "hours_few": "{{count}} godziny",
+    "hours_many": "{{count}} godzin",
+    "minutes_one": "{{count}} minuta",
+    "minutes_few": "{{count}} minuty",
+    "minutes_many": "{{count}} minut"
   },
   "recentWins": {
     "title": "Ostatnie Osiągnięcia",
@@ -270,6 +270,33 @@
     "perfectScore": {
       "title": "Perfekcyjny Wynik",
       "description": "Zdobyłeś 100% w quizie"
+    }
+  },
+  "contact": {
+    "title": "Skontaktuj się z nami",
+    "subtitle": "Masz pytania lub sugestie? Napisz do nas!",
+    "name": "Twoje Imię",
+    "email": "Email",
+    "topic": "Temat wiadomości",
+    "message": "Wiadomość",
+    "placeholder": "Opisz nam swoją sprawę...",
+    "send": "Wyślij wiadomość",
+    "sendAnother": "Wyślij kolejną",
+    "success": {
+      "title": "Wiadomość wysłana!",
+      "desc": "Odezwiemy się najszybciej jak to możliwe."
+    },
+    "error": "Wystąpił błąd. Spróbuj ponownie później.",
+    "errors": {
+      "name": "Imię musi mieć co najmniej 2 znaki",
+      "email": "Wprowadź poprawny adres email",
+      "message": "Wiadomość musi mieć co najmniej 10 znaków"
+    },
+    "topics": {
+      "general": "Pytanie ogólne",
+      "bug": "Zgłoszenie błędu",
+      "collab": "Współpraca",
+      "other": "Inne"
     }
   }
 }

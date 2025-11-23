@@ -16,6 +16,7 @@ import i18n from "./i18n";
 import { I18nextProvider } from "react-i18next";
 import CategoryPage from "./components/CategoryPage";
 import { useTheme } from "./contexts/ThemeContext";
+import ContactPage from "./components/ContactPage"; // Import nowej strony
 
 function MainContent() {
   return (
@@ -73,6 +74,7 @@ export default function App() {
                       <Route path="/community" element={<Community />} />
                       <Route path="/practice" element={<Practice />} />
                       <Route path="/category/:id" element={<CategoryPage />} />
+                      <Route path="/contact" element={<ContactPage />} /> {/* Nowa trasa */}
                     </Routes>
                   </div>
                 </ScrollArea>
