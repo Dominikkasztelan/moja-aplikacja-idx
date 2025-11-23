@@ -181,7 +181,9 @@
     "comments": {
       "comment1": "how can you change the level of advancement?",
       "comment2": "extra better English learning I have not seen recommend"
-    }
+    },
+    "spamError_one": "Please wait {{count}} second before adding another comment.",
+    "spamError_other": "Please wait {{count}} seconds before adding another comment."
   },
   "topBanners": {
     "dailyGoal": {

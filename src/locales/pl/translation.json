@@ -182,7 +182,10 @@
     "comments": {
       "comment1": "jak mozna zmienic stopien zaawansowania?",
       "comment2": "extra lepszej nauki angielskiego nie widziałam polecam"
-    }
+    },
+    "spamError_one": "Poczekaj {{count}} sekundę przed dodaniem kolejnego komentarza.",
+    "spamError_few": "Poczekaj {{count}} sekundy przed dodaniem kolejnego komentarza.",
+    "spamError_many": "Poczekaj {{count}} sekund przed dodaniem kolejnego komentarza."
   },
   "topBanners": {
     "dailyGoal": {

@@ -10,9 +10,13 @@ interface Comment {
   rating?: number;
 }
 
+const SPAM_COOLDOWN_SECONDS = 5;
+
 const Forum: React.FC = () => {
   const { t } = useTranslation();
   const [newCommentText, setNewCommentText] = useState("");
+  const [lastCommentTimestamp, setLastCommentTimestamp] = useState(0);
+  const [spamError, setSpamError] = useState<string | null>(null);
 
   const [comments, setComments] = useState<Comment[]>(() => {
     try {
@@ -36,8 +40,21 @@ const Forum: React.FC = () => {
   const handleAddComment = () => {
     if (!newCommentText.trim()) return;
 
+    const now = Date.now();
+    const secondsSinceLastComment = (now - lastCommentTimestamp) / 1000;
+
+    if (secondsSinceLastComment < SPAM_COOLDOWN_SECONDS) {
+      const secondsRemaining = Math.ceil(SPAM_COOLDOWN_SECONDS - secondsSinceLastComment);
+      const errorMessage = t('forum.spamError', { count: secondsRemaining });
+      setSpamError(errorMessage);
+      setTimeout(() => setSpamError(null), 3000); // Clear error after 3 seconds
+      return;
+    }
+
+    setSpamError(null); // Clear any existing error
+
     const newComment: Comment = {
-      id: Date.now(),
+      id: now,
       username: t('forum.guestUsername'),
       date: new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }),
       content: newCommentText,
@@ -46,6 +63,7 @@ const Forum: React.FC = () => {
 
     setComments([newComment, ...comments]);
     setNewCommentText("");
+    setLastCommentTimestamp(now);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -71,7 +89,8 @@ const Forum: React.FC = () => {
           onKeyDown={handleKeyPress}
         />
         
-        <div className="mt-2 flex justify-end">
+        <div className="mt-2 flex justify-end items-center space-x-4">
+          {spamError && <p className="text-sm text-red-500 dark:text-red-400">{spamError}</p>}
           <Button 
             onClick={handleAddComment}
             variant="ghost"
