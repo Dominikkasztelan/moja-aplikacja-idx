@@ -5,6 +5,7 @@ import { Card } from "./ui/card";
 import ThemeSwitch from "./ui/ThemeSwitch";
 import StyledSwitch from "./ui/StyledSwitch";
 import { useState } from "react";
+import { Link } from 'react-router-dom';
 
 export default function Settings() {
     const { t, i18n } = useTranslation();
@@ -94,8 +95,12 @@ export default function Settings() {
                         <h3 className="text-xl font-semibold">{t('settings.help.title')}</h3>
                     </div>
                     <div className="flex flex-col items-center gap-4 pt-2">
-                        <Button variant="outline">{t('settings.help.contact')}</Button>
-                        <Button variant="outline">{t('settings.help.faq')}</Button>
+                        <Link to="/contact">
+                            <Button variant="outline">{t('settings.help.contact')}</Button>
+                        </Link>
+                        <Link to="/faq">
+                            <Button variant="outline">{t('settings.help.faq')}</Button>
+                        </Link>
                     </div>
                 </div>
             </Card>
