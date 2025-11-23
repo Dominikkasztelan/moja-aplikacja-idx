@@ -234,5 +234,31 @@
     "words_other": "words",
     "removeFromFavorites": "Remove from favorites",
     "addToFavorites": "Add to favorites",
-    "progress": "Progress"
+    "progress": "Progress",
+    "statistics": {
+      "title": "Your Progress",
+      "wordsToday": "Words Today",
+      "studyTime": "Study Time",
+      "dailyGoal": "Daily Goal",
+      "goalDescription": "Your daily study goal",
+      "hours_one": "{{count}}h",
+      "hours_other": "{{count}}h",
+      "minutes_one": "{{count}}m",
+      "minutes_other": "{{count}}m"
+  },
+  "recentWins": {
+    "title": "Recent Achievements",
+    "weekWarrior": {
+      "title": "Week Warrior",
+      "description": "Learned 50 words this week"
+    },
+    "quickLearner": {
+      "title": "Quick Learner",
+      "description": "Mastered a category in 2 days"
+    },
+    "perfectScore": {
+      "title": "Perfect Score",
+      "description": "Scored 100% in a quiz"
+    }
+  }
 }

@@ -1,7 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import NavigationSidebar from "./components/NavigationSidebar";
 import MobileNavigation from "./components/MobileNavigation";
-import GlobalChat from "./components/GlobalChat";
 import TopBanners from "./components/TopBanners";
 import RecentWins from "./components/RecentWins";
 import Settings from "./components/Settings";
@@ -20,11 +19,23 @@ import { useTheme } from "./contexts/ThemeContext";
 
 function MainContent() {
   return (
-    <>
+    <div className="space-y-6">
       <TopBanners />
-      <RecentWins />
+      <div className="xl:hidden">
+        <Statistics />
+        <RecentWins />
+      </div>
       <AllWords />
-    </>
+    </div>
+  )
+}
+
+function RightSidebar() {
+  return (
+    <div className="space-y-6">
+      <Statistics />
+      <RecentWins />
+    </div>
   )
 }
 
@@ -68,8 +79,10 @@ export default function App() {
               </div>
 
               {/* Right Sidebar - Learning Progress (hidden on mobile, visible on xl screens) */}
-              <div className="hidden xl:block">
-                <GlobalChat />
+              <div className="hidden xl:block w-80 p-4 border-l">
+                <ScrollArea className="h-full">
+                  <RightSidebar />
+                </ScrollArea>
               </div>
             </div>
           </div>

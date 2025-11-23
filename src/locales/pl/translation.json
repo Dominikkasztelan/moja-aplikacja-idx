@@ -235,5 +235,33 @@
     "words_many": "słów",
     "removeFromFavorites": "Usuń z ulubionych",
     "addToFavorites": "Dodaj do ulubionych",
-    "progress": "Postęp"
+    "progress": "Postęp",
+    "statistics": {
+      "title": "Twoje Postępy",
+      "wordsToday": "Słowa dzisiaj",
+      "studyTime": "Czas nauki",
+      "dailyGoal": "Cel dzienny",
+      "goalDescription": "Twój dzienny cel nauki",
+      "hours_one": "{{count}} godzina",
+      "hours_few": "{{count}} godziny",
+      "hours_many": "{{count}} godzin",
+      "minutes_one": "{{count}} minuta",
+      "minutes_few": "{{count}} minuty",
+      "minutes_many": "{{count}} minut"
+  },
+  "recentWins": {
+    "title": "Ostatnie Osiągnięcia",
+    "weekWarrior": {
+      "title": "Wojownik Tygodnia",
+      "description": "Nauczyłeś się 50 słów w tym tygodniu"
+    },
+    "quickLearner": {
+      "title": "Szybki Uczeń",
+      "description": "Opanowałeś kategorię w 2 dni"
+    },
+    "perfectScore": {
+      "title": "Perfekcyjny Wynik",
+      "description": "Zdobyłeś 100% w quizie"
+    }
+  }
 }
