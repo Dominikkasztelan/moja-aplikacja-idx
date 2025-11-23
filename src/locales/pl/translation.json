@@ -1,0 +1,239 @@
+
+{
+  "home": {
+    "title": "Dom"
+  },
+  "favorites": {
+    "title": "Ulubione",
+    "description": "Twoje ulubione kategorie słówek w jednym miejscu.",
+    "empty": {
+      "title": "Brak ulubionych kategorii",
+      "description": "Dodaj kategorie do ulubionych, aby zobaczyć je tutaj."
+    }
+  },
+  "categories": {
+    "title": "Kategorie",
+    "description": "Przeglądaj wszystkie dostępne kategorie słówek.",
+    "foodAndDrink": {
+      "english": "Food & Drink",
+      "polish": "Jedzenie i Napoje"
+    },
+    "musicalTacts": {
+      "english": "Musical Tacts",
+      "polish": "Takty muzyczne"
+    },
+    "coloring": {
+      "english": "Coloring",
+      "polish": "Zabarwienie"
+    },
+    "animals": {
+      "english": "Animals",
+      "polish": "Zwierzęta"
+    },
+    "family": {
+      "english": "Family",
+      "polish": "Rodzina"
+    },
+    "bodyParts": {
+      "english": "Body Parts",
+      "polish": "Części Ciała"
+    },
+    "clothing": {
+      "english": "Clothing",
+      "polish": "Ubrania"
+    },
+    "timeAndDays": {
+      "english": "Time & Days",
+      "polish": "Czas i Dni"
+    },
+    "nature": {
+      "english": "Nature",
+      "polish": "Natura"
+    },
+    "emotions": {
+      "english": "Emotions",
+      "polish": "Emocje"
+    }
+  },
+  "allWords": {
+    "title": "Wszystkie słówka",
+    "description": "Przeglądaj i ucz się z obszernej listy kategorii słówek."
+  },
+  "achievements": {
+    "pageTitle": "Osiągnięcia",
+    "pageDescription": "Śledź swoje postępy i odblokowuj nowe kamienie milowe.",
+    "progress": "Postęp",
+    "unlocked": "ODBLOKOWANO!",
+    "sections": {
+      "words": "Nauka słówek",
+      "categories": "Ukończenie kategorii",
+      "mastery": "Mistrzostwo i doskonałość"
+    },
+    "words10": {
+      "title": "Pierwsze kroki",
+      "description": "Naucz się 10 nowych słówek."
+    },
+    "words50": {
+      "title": "Entuzjasta Słówek",
+      "description": "Naucz się 50 nowych słówek."
+    },
+    "words100": {
+      "title": "Mistrz Słówek",
+      "description": "Naucz się 100 nowych słówek."
+    },
+    "words500": {
+      "title": "Legenda Leksykonu",
+      "description": "Naucz się 500 nowych słówek."
+    },
+    "category1": {
+      "title": "Odkrywca",
+      "description": "Ukończ swoją pierwszą kategorię."
+    },
+    "category5": {
+      "title": "Podróżnik",
+      "description": "Ukończ 5 różnych kategorii."
+    },
+    "category10": {
+      "title": "Zdobywca",
+      "description": "Ukończ 10 różnych kategorii."
+    },
+    "masterBeginner": {
+      "title": "Szczęście początkującego",
+      "description": "Opanuj kategorię na poziomie początkującym."
+    },
+    "masterAdvanced": {
+      "title": "Mózgowiec",
+      "description": "Opanuj kategorię na poziomie zaawansowanym."
+    },
+    "perfectScore": {
+      "title": "Perfekcjonista",
+      "description": "Zdobądź doskonały wynik w 10 quizach."
+    }
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "description": "Zarządzaj swoim kontem i ustawieniami aplikacji.",
+    "account": {
+      "title": "Konto",
+      "username": "Nazwa użytkownika",
+      "usernameValue": "TwojaNazwa",
+      "email": "Email",
+      "emailValue": "twoj.email@example.com",
+      "editProfile": "Edytuj profil"
+    },
+    "notifications": {
+      "title": "Powiadomienia",
+      "push": "Powiadomienia push",
+      "email": "Powiadomienia e-mail"
+    },
+    "appearance": {
+      "title": "Wygląd",
+      "darkMode": "Tryb ciemny",
+      "language": "Język",
+      "languageValue": "Polski",
+      "changeLanguage": "Zmień język"
+    },
+    "privacy": {
+      "title": "Prywatność i bezpieczeństwo",
+      "changePassword": "Zmień hasło",
+      "twoFactor": "Uwierzytelnianie dwuskładnikowe"
+    },
+    "help": {
+      "title": "Pomoc i wsparcie",
+      "contact": "Skontaktuj się z pomocą",
+      "faq": "Często zadawane pytania"
+    }
+  },
+  "sidebar": {
+    "home": "Dom",
+    "allWords": "Wszystkie słowa",
+    "favorites": "Ulubione",
+    "practice": "Praktyka",
+    "achievements": "Osiągnięcia",
+    "categories": "Kategorie",
+    "statistics": "Statystyka",
+    "community": "Wspólnota",
+    "settings": "Ustawienia"
+  },
+  "community": {
+    "joinUs": "Dołącz do nas",
+    "findUs": "Znajdź nas w social mediach",
+    "discord": {
+      "title": "Serwer Discord",
+      "description": "Rozmawiaj na żywo i ucz się z innymi"
+    },
+    "facebook": {
+      "title": "Grupa Facebook",
+      "description": "Dziel się materiałami i pytaj"
+    }
+  },
+  "forum": {
+    "title": "Forum dyskusyjne",
+    "addOpinion": "Dodaj swoją opinię:",
+    "placeholder": "Napisz coś...",
+    "addComment": "Dodaj komentarz",
+    "commentsTitle": "Komentarze",
+    "guestUsername": "Ty (Gość)",
+    "comments": {
+      "comment1": "jak mozna zmienic stopien zaawansowania?",
+      "comment2": "extra lepszej nauki angielskiego nie widziałam polecam"
+    }
+  },
+  "topBanners": {
+    "dailyGoal": {
+      "title": "Cel dzienny",
+      "progress": "{{count}} z {{total}} słów",
+      "description": "Jesteś już prawie na miejscu! Ukończ jeszcze {{count}} słowa, aby osiągnąć swój dzienny cel",
+      "button": "Kontynuuj naukę"
+    },
+    "featuredCategory": {
+      "title": "Polecana kategoria",
+      "button": "Rozpocznij naukę",
+      "completed": {
+        "title": "Wszystkie kategorie ukończone!",
+        "description": "Opanowałeś je wszystkie. Dobra robota!",
+        "button": "Przeglądaj kategorie"
+      }
+    }
+  },
+  "categoriesData": {
+    "travel": {
+      "name": "Podróże i miejsca",
+      "description": "Opanuj podstawowe słownictwo na swoją następną podróż do Polski"
+    },
+    "food": {
+      "name": "Jedzenie",
+      "description": "Poznaj nazwy popularnych potraw i składników"
+    },
+    "work": {
+      "name": "Praca i biznes",
+      "description": "Słownictwo niezbędne w środowisku zawodowym"
+    },
+    "family": {
+      "name": "Rodzina",
+      "description": "Naucz się mówić o swoich najbliższych"
+    },
+    "sport": {
+      "name": "Sport",
+      "description": "Rozmawiaj o swoich ulubionych dyscyplinach"
+    }
+  },
+    "startLearning": "Rozpocznij naukę",
+    "startLearningTooltip": "Rozpocznij naukę tej kategorii",
+    "mastered": "Opanowane",
+    "masteredTooltip": "Kategoria w pełni opanowana",
+    "new": "Nowa",
+    "newTooltip": "Nowa kategoria",
+    "beginner": "Początkujący",
+    "beginnerShort": "P",
+    "intermediate": "Średniozaawansowany",
+    "intermediateShort": "Ś",
+    "advanced": "Zaawansowany",
+    "advancedShort": "Z",
+    "words_one": "słowo",
+    "words_few": "słowa",
+    "words_many": "słów",
+    "removeFromFavorites": "Usuń z ulubionych",
+    "addToFavorites": "Dodaj do ulubionych",
+    "progress": "Postęp"
+}

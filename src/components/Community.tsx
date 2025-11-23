@@ -1,6 +1,7 @@
 import React from "react";
 import { FaDiscord, FaFacebook } from "react-icons/fa";
-import Forum from "./Forum"; // Importujemy komponent Forum
+import Forum from "./Forum";
+import { useTranslation } from "react-i18next";
 
 // --- 1. Definicja Komponentu Pojedynczej Karty ---
 interface SocialCardProps {
@@ -74,18 +75,20 @@ function SocialCard({
 
 // --- 2. Główna Sekcja do wklejenia na stronę ---
 const Community: React.FC = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="w-full p-6">
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-foreground">Dołącz do nas</h2>
-        <p className="text-muted-foreground">Znajdź nas w social mediach</p>
+        <h2 className="text-2xl font-bold text-foreground">{t('community.joinUs')}</h2>
+        <p className="text-muted-foreground">{t('community.findUs')}</p>
       </div>
 
       {/* Kontener na karty */}
       <div className="flex flex-row gap-4">
         <SocialCard
-          title="Serwer Discord"
-          description="Rozmawiaj na żywo i ucz się z innymi"
+          title={t('community.discord.title')}
+          description={t('community.discord.description')}
           href="https://discord.gg/"
           icon={FaDiscord}
           darkColorBg="bg-[#5865F2]"
@@ -93,8 +96,8 @@ const Community: React.FC = () => {
           className="flex-1"
         />
         <SocialCard
-          title="Grupa Facebook"
-          description="Dziel się materiałami i pytaj"
+          title={t('community.facebook.title')}
+          description={t('community.facebook.description')}
           href="https://facebook.com/"
           icon={FaFacebook}
           darkColorBg="bg-[#1877F2]"

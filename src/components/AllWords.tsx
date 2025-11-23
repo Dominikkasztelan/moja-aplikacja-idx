@@ -10,8 +10,8 @@ import { Link } from 'react-router-dom';
 
 interface Category {
   id: number;
-  english: string;
-  polish: string;
+  englishKey: string;
+  polishKey: string;
   image: string;
   wordsCount?: number;
   progress?: number;
@@ -21,12 +21,11 @@ interface Category {
   isFavorite: boolean;
 }
 
-// Przykładowe dane wszystkich kategorii
 const allCategoriesData: Category[] = [
     {
         id: 1,
-        english: "Food & Drink",
-        polish: "Jedzenie i Napoje",
+        englishKey: "categories.foodAndDrink.english",
+        polishKey: "categories.foodAndDrink.polish",
         image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=200&fit=crop",
         wordsCount: 45,
         progress: 78,
@@ -36,8 +35,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 2,
-        english: "Musical Tacts",
-        polish: "Takty muzyczne",
+        englishKey: "categories.musicalTacts.english",
+        polishKey: "categories.musicalTacts.polish",
         image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=300&h=200&fit=crop",
         wordsCount: 30,
         progress: 90,
@@ -47,8 +46,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 3,
-        english: "Coloring",
-        polish: "Zabarwienie",
+        englishKey: "categories.coloring.english",
+        polishKey: "categories.coloring.polish",
         image: "https://images.unsplash.com/photo-1528732263440-4b4a5b3941be?w=300&h=200&fit=crop",
         wordsCount: 20,
         progress: 100,
@@ -58,8 +57,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 4,
-        english: "Animals",
-        polish: "Zwierzęta",
+        englishKey: "categories.animals.english",
+        polishKey: "categories.animals.polish",
         image: "https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=300&h=200&fit=crop",
         wordsCount: 35,
         progress: 45,
@@ -68,8 +67,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 5,
-        english: "Family",
-        polish: "Rodzina",
+        englishKey: "categories.family.english",
+        polishKey: "categories.family.polish",
         image: "https://images.unsplash.com/photo-1588979355313-6711a095465f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmYW1pbHklMjBwb3J0cmFpdHxlbnwxfHx8fDE3NjA5MjgyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
         wordsCount: 25,
         progress: 72,
@@ -79,8 +78,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 6,
-        english: "Body Parts",
-        polish: "Części Ciała",
+        englishKey: "categories.bodyParts.english",
+        polishKey: "categories.bodyParts.polish",
         image: "https://images.unsplash.com/photo-1501869150797-9bbb64f782fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxodW1hbiUyMGJvZHl8ZW58MXx8fHwxNzYwOTY4ODU1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
         wordsCount: 28,
         progress: 55,
@@ -89,8 +88,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 7,
-        english: "Clothing",
-        polish: "Ubrania",
+        englishKey: "categories.clothing.english",
+        polishKey: "categories.clothing.polish",
         image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbG90aGluZyUyMGZhc2hpb258ZW58MXx8fHwxNzYwOTI3OTE1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
         wordsCount: 32,
         progress: 60,
@@ -99,8 +98,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 8,
-        english: "Time & Days",
-        polish: "Czas i Dni",
+        englishKey: "categories.timeAndDays.english",
+        polishKey: "categories.timeAndDays.polish",
         image: "https://images.unsplash.com/photo-1495088283039-b245241f3f88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0aW1lJTIwY2xvY2t8ZW58MXx8fHwxNzYwOTY4ODg5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
         wordsCount: 22,
         progress: 85,
@@ -110,8 +109,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 9,
-        english: "Nature",
-        polish: "Natura",
+        englishKey: "categories.nature.english",
+        polishKey: "categories.nature.polish",
         image: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuYXR1cmV8ZW58MXx8fHwxNzYwOTY4OTIyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
         wordsCount: 38,
         progress: 50,
@@ -120,8 +119,8 @@ const allCategoriesData: Category[] = [
     },
     {
         id: 10,
-        english: "Emotions",
-        polish: "Emocje",
+        englishKey: "categories.emotions.english",
+        polishKey: "categories.emotions.polish",
         image: "https://images.unsplash.com/photo-1612224497193-01c3b4f6b2b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbW90aW9uc3xlbnwxfHx8fDE3NjA5Njg5NTR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
         wordsCount: 24,
         progress: 38,
@@ -164,7 +163,7 @@ export default function AllWords() {
                 <div className="relative">
                     <ImageWithFallback
                         src={category.image}
-                        alt={category.english}
+                        alt={t(category.englishKey)}
                         className="w-full h-44 md:h-40 object-cover"
                     />
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -172,10 +171,10 @@ export default function AllWords() {
                             <TooltipTrigger asChild>
                                 <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
                                     <Play className="w-4 h-4 mr-2" />
-                                    {t('startLearning', 'Start Learning')}
+                                    {t('startLearning')}
                                 </Button>
                             </TooltipTrigger>
-                            <TooltipContent>{t('startLearningTooltip', 'Start learning this category')}</TooltipContent>
+                            <TooltipContent>{t('startLearningTooltip')}</TooltipContent>
                         </Tooltip>
                     </div>
 
@@ -186,10 +185,10 @@ export default function AllWords() {
                                 <TooltipTrigger asChild>
                                     <Badge className="bg-green-500 text-white">
                                         <CheckCircle2 className="w-3 h-3 mr-1" />
-                                        {t('mastered', 'Mastered')}
+                                        {t('mastered')}
                                     </Badge>
                                 </TooltipTrigger>
-                                <TooltipContent>{t('masteredTooltip', 'Category fully mastered')}</TooltipContent>
+                                <TooltipContent>{t('masteredTooltip')}</TooltipContent>
                             </Tooltip>
                         )}
                         {category.new && (
@@ -197,10 +196,10 @@ export default function AllWords() {
                                 <TooltipTrigger asChild>
                                     <Badge variant="secondary" className="bg-primary text-primary-foreground">
                                         <Star className="w-3 h-3 mr-1" />
-                                        {t('new', 'New')}
+                                        {t('new')}
                                     </Badge>
                                 </TooltipTrigger>
-                                <TooltipContent>{t('newTooltip', 'New category')}</TooltipContent>
+                                <TooltipContent>{t('newTooltip')}</TooltipContent>
                             </Tooltip>
                         )}
                     </div>
@@ -212,11 +211,11 @@ export default function AllWords() {
                                 <TooltipTrigger asChild>
                                     <span className="inline-flex">
                                         <Badge className={getDifficultyColor(category.difficulty)}>
-                                            {category.difficulty.charAt(0)}
+                                            {t(category.difficulty.toLowerCase() + 'Short')}
                                         </Badge>
                                     </span>
                                 </TooltipTrigger>
-                                <TooltipContent>{t(category.difficulty.toLowerCase(), category.difficulty)}</TooltipContent>
+                                <TooltipContent>{t(category.difficulty.toLowerCase())}</TooltipContent>
                             </Tooltip>
                         )}
                         {category.wordsCount && (
@@ -230,18 +229,18 @@ export default function AllWords() {
                                     <Star className={`w-5 h-5 ${category.isFavorite ? 'text-yellow-500 fill-yellow-500' : 'text-gray-400'}`} />
                                 </Button>
                             </TooltipTrigger>
-                            <TooltipContent onClick={(e) => e.stopPropagation()}>{category.isFavorite ? t('removeFromFavorites', 'Remove from favorites') : t('addToFavorites', 'Add to favorites')}</TooltipContent>
+                            <TooltipContent onClick={(e) => e.stopPropagation()}>{category.isFavorite ? t('removeFromFavorites') : t('addToFavorites')}</TooltipContent>
                         </Tooltip>
                     </div>
                 </div>
 
                 <div className="p-5 md:p-4">
-                    <h3 className="font-semibold mb-2 md:mb-1">{category.english}</h3>
-                    <p className="text-sm text-primary mb-4 md:mb-3">{category.polish}</p>
+                    <h3 className="font-semibold mb-2 md:mb-1">{t(category.englishKey)}</h3>
+                    <p className="text-sm text-primary mb-4 md:mb-3">{t(category.polishKey)}</p>
 
                     <div className="space-y-2">
                         <div className="flex items-center justify-between text-sm">
-                            <span className="text-muted-foreground">{t('progress', 'Progress')}</span>
+                            <span className="text-muted-foreground">{t('progress')}</span>
                             <span className="font-medium">{`${category.progress}%`}</span>
                         </div>
                         <div className="w-full bg-muted rounded-full h-2">

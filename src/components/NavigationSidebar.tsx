@@ -12,19 +12,22 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
+import { useTranslation } from "react-i18next";
 
 export default function NavigationSidebar() {
   const location = useLocation();
+  const { t } = useTranslation();
+
   const menuItems = [
-    { icon: Home, label: "Dom", path: "/" },
-    { icon: BookOpen, label: "Wszystkie słowa", path: "/all-words" },
-    { icon: Star, label: "Ulubione", path: "/favorites" },
-    { icon: Sparkles, label: "Praktyka", path: "/practice" },
-    { icon: Trophy, label: "Osiągnięcia", path: "/achievements" },
-    { icon: Layers, label: "Kategorie", path: "/categories" },
-    { icon: BarChart3, label: "Statystyka", path: "/statistics" },
-    { icon: Users, label: "Wspólnota", path: "/community" },
-    { icon: Settings, label: "Ustawienia", path: "/settings" },
+    { icon: Home, label: t('sidebar.home'), path: "/" },
+    { icon: BookOpen, label: t('sidebar.allWords'), path: "/all-words" },
+    { icon: Star, label: t('sidebar.favorites'), path: "/favorites" },
+    { icon: Sparkles, label: t('sidebar.practice'), path: "/practice" },
+    { icon: Trophy, label: t('sidebar.achievements'), path: "/achievements" },
+    { icon: Layers, label: t('sidebar.categories'), path: "/categories" },
+    { icon: BarChart3, label: t('sidebar.statistics'), path: "/statistics" },
+    { icon: Users, label: t('sidebar.community'), path: "/community" },
+    { icon: Settings, label: t('sidebar.settings'), path: "/settings" },
   ];
 
   return (

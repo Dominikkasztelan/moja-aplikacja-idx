@@ -1,0 +1,238 @@
+
+{
+  "home": {
+    "title": "Home"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "description": "Your favorite word categories in one place.",
+    "empty": {
+      "title": "No Favorite Categories",
+      "description": "Add categories to your favorites to see them here."
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "description": "Browse all available word categories.",
+    "foodAndDrink": {
+      "english": "Food & Drink",
+      "polish": "Jedzenie i Napoje"
+    },
+    "musicalTacts": {
+      "english": "Musical Tacts",
+      "polish": "Takty muzyczne"
+    },
+    "coloring": {
+      "english": "Coloring",
+      "polish": "Zabarwienie"
+    },
+    "animals": {
+      "english": "Animals",
+      "polish": "Zwierzęta"
+    },
+    "family": {
+      "english": "Family",
+      "polish": "Rodzina"
+    },
+    "bodyParts": {
+      "english": "Body Parts",
+      "polish": "Części Ciała"
+    },
+    "clothing": {
+      "english": "Clothing",
+      "polish": "Ubrania"
+    },
+    "timeAndDays": {
+      "english": "Time & Days",
+      "polish": "Czas i Dni"
+    },
+    "nature": {
+      "english": "Nature",
+      "polish": "Natura"
+    },
+    "emotions": {
+      "english": "Emotions",
+      "polish": "Emocje"
+    }
+  },
+  "allWords": {
+    "title": "All Words",
+    "description": "Browse and learn from a comprehensive list of word categories."
+  },
+  "achievements": {
+    "pageTitle": "Achievements",
+    "pageDescription": "Track your progress and unlock new milestones.",
+    "progress": "Progress",
+    "unlocked": "UNLOCKED!",
+    "sections": {
+      "words": "Word Learning",
+      "categories": "Category Completion",
+      "mastery": "Mastery & Perfection"
+    },
+    "words10": {
+      "title": "First Steps",
+      "description": "Learn 10 new words."
+    },
+    "words50": {
+      "title": "Word Enthusiast",
+      "description": "Learn 50 new words."
+    },
+    "words100": {
+      "title": "Word Master",
+      "description": "Learn 100 new words."
+    },
+    "words500": {
+      "title": "Lexicon Legend",
+      "description": "Learn 500 new words."
+    },
+    "category1": {
+      "title": "Explorer",
+      "description": "Complete your first category."
+    },
+    "category5": {
+      "title": "Adventurer",
+      "description": "Complete 5 different categories."
+    },
+    "category10": {
+      "title": "Conqueror",
+      "description": "Complete 10 different categories."
+    },
+    "masterBeginner": {
+      "title": "Beginner's Luck",
+      "description": "Master a beginner level category."
+    },
+    "masterAdvanced": {
+      "title": "Brainiac",
+      "description": "Master an advanced level category."
+    },
+    "perfectScore": {
+      "title": "Perfectionist",
+      "description": "Get a perfect score in 10 quizzes."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your account and app settings.",
+    "account": {
+      "title": "Account",
+      "username": "Username",
+      "usernameValue": "YourUsername",
+      "email": "Email",
+      "emailValue": "your.email@example.com",
+      "editProfile": "Edit Profile"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "push": "Push Notifications",
+      "email": "Email Notifications"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "darkMode": "Dark Mode",
+      "language": "Language",
+      "languageValue": "English",
+      "changeLanguage": "Change Language"
+    },
+    "privacy": {
+      "title": "Privacy & Security",
+      "changePassword": "Change Password",
+      "twoFactor": "Two-Factor Authentication"
+    },
+    "help": {
+      "title": "Help & Support",
+      "contact": "Contact Support",
+      "faq": "FAQ"
+    }
+  },
+  "sidebar": {
+    "home": "Home",
+    "allWords": "All Words",
+    "favorites": "Favorites",
+    "practice": "Practice",
+    "achievements": "Achievements",
+    "categories": "Categories",
+    "statistics": "Statistics",
+    "community": "Community",
+    "settings": "Settings"
+  },
+  "community": {
+    "joinUs": "Join Us",
+    "findUs": "Find us on social media",
+    "discord": {
+      "title": "Discord Server",
+      "description": "Chat live and learn with others"
+    },
+    "facebook": {
+      "title": "Facebook Group",
+      "description": "Share materials and ask questions"
+    }
+  },
+  "forum": {
+    "title": "Discussion Forum",
+    "addOpinion": "Add your opinion:",
+    "placeholder": "Write something...",
+    "addComment": "Add comment",
+    "commentsTitle": "Comments",
+    "guestUsername": "You (Guest)",
+    "comments": {
+      "comment1": "how can you change the level of advancement?",
+      "comment2": "extra better English learning I have not seen recommend"
+    }
+  },
+  "topBanners": {
+    "dailyGoal": {
+      "title": "Daily Goal",
+      "progress": "{{count}} of {{total}} Words",
+      "description": "You're almost there! Complete {{count}} more words to reach your daily goal",
+      "button": "Continue Learning"
+    },
+    "featuredCategory": {
+      "title": "Featured Category",
+      "button": "Start Learning",
+      "completed": {
+        "title": "All categories completed!",
+        "description": "You've mastered them all. Great job!",
+        "button": "Browse Categories"
+      }
+    }
+  },
+  "categoriesData": {
+    "travel": {
+      "name": "Travel and Places",
+      "description": "Master essential vocabulary for your next trip to Poland"
+    },
+    "food": {
+      "name": "Food",
+      "description": "Learn the names of popular dishes and ingredients"
+    },
+    "work": {
+      "name": "Work and Business",
+      "description": "Vocabulary essential in a professional environment"
+    },
+    "family": {
+      "name": "Family",
+      "description": "Learn to talk about your loved ones"
+    },
+    "sport": {
+      "name": "Sport",
+      "description": "Talk about your favorite disciplines"
+    }
+  },
+    "startLearning": "Start Learning",
+    "startLearningTooltip": "Start learning this category",
+    "mastered": "Mastered",
+    "masteredTooltip": "Category fully mastered",
+    "new": "New",
+    "newTooltip": "New category",
+    "beginner": "Beginner",
+    "beginnerShort": "B",
+    "intermediate": "Intermediate",
+    "intermediateShort": "I",
+    "advanced": "Advanced",
+    "advancedShort": "A",
+    "words_one": "word",
+    "words_other": "words",
+    "removeFromFavorites": "Remove from favorites",
+    "addToFavorites": "Add to favorites",
+    "progress": "Progress"
+}

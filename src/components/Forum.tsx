@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
+import { useTranslation } from 'react-i18next';
 
 interface Comment {
   id: number;
@@ -10,6 +11,7 @@ interface Comment {
 }
 
 const Forum: React.FC = () => {
+  const { t } = useTranslation();
   const [newCommentText, setNewCommentText] = useState("");
 
   const [comments, setComments] = useState<Comment[]>(() => {
@@ -22,8 +24,8 @@ const Forum: React.FC = () => {
       console.error("Failed to parse comments from localStorage", error);
     }
     return [
-      { id: 1, username: 'joannadlug', date: '09 lis 2025', content: 'jak mozna zmienic stopien zaawansowania?' },
-      { id: 2, username: 'lena_zielona', date: '02 paź 2025', content: 'extra lepszej nauki angielskiego nie widziałam polecam' },
+      { id: 1, username: 'joannadlug', date: '09 Nov 2025', content: t('forum.comments.comment1') },
+      { id: 2, username: 'lena_zielona', date: '02 Oct 2025', content: t('forum.comments.comment2') },
     ];
   });
 
@@ -36,8 +38,8 @@ const Forum: React.FC = () => {
 
     const newComment: Comment = {
       id: Date.now(),
-      username: "Ty (Gość)",
-      date: new Date().toLocaleDateString('pl-PL', { day: '2-digit', month: 'short', year: 'numeric' }),
+      username: t('forum.guestUsername'),
+      date: new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }),
       content: newCommentText,
       rating: 0,
     };
@@ -55,15 +57,15 @@ const Forum: React.FC = () => {
 
   return (
     <div className="mt-8 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-      <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Forum dyskusyjne</h3>
+      <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">{t('forum.title')}</h3>
 
       <div className="mb-8 bg-gray-50 dark:bg-gray-700 p-4 rounded-md">
-        <h4 className="font-bold mb-2 text-gray-900 dark:text-white">Dodaj swoją opinię:</h4>
+        <h4 className="font-bold mb-2 text-gray-900 dark:text-white">{t('forum.addOpinion')}</h4>
         
         <textarea
           className="w-full p-3 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none resize-none"
           rows={3}
-          placeholder="Napisz coś..."
+          placeholder={t('forum.placeholder')}
           value={newCommentText}
           onChange={(e) => setNewCommentText(e.target.value)}
           onKeyDown={handleKeyPress}
@@ -75,14 +77,14 @@ const Forum: React.FC = () => {
             variant="ghost"
             className="dark:text-white"
           >
-            Dodaj komentarz
+            {t('forum.addComment')}
           </Button>
         </div>
       </div>
 
       <div>
         <h4 className="font-bold mb-4 text-gray-900 dark:text-white">
-            Komentarze ({comments.length})
+            {t('forum.commentsTitle')} ({comments.length})
         </h4>
         
         <div className="space-y-6">
