@@ -4,11 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { Send, CheckCircle, AlertCircle, Mail, User, MessageSquare } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
-// Symulacja bazy danych, aby uniknąć błędów przy odkomentowaniu kodu Firebase
-// const db = {}; 
-// const collection = (db: any, name: string) => `collection_${name}`;
-// const addDoc = (ref: string, data: any) => Promise.resolve();
-
 export default function ContactPage() {
   const { t } = useTranslation();
   
@@ -38,7 +33,6 @@ export default function ContactPage() {
 
     setStatus('loading');
     try {
-      // Symulacja wysyłki
       await new Promise(resolve => setTimeout(resolve, 1500));
       setStatus('success');
       setFormData({ name: '', email: '', topic: 'general', message: '' });
@@ -107,7 +101,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="space-y-2 relative z-10">
+          <div className="space-y-2" style={{ zIndex: 10, position: 'relative' }}>
             <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
               {t('contact.topic')}
             </label>
@@ -118,7 +112,7 @@ export default function ContactPage() {
                 <SelectTrigger className="w-full p-3 bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700">
                     <SelectValue placeholder={t('contact.topic')} />
                 </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700">
+                <SelectContent>
                     {topics.map(topic => (
                         <SelectItem key={topic} value={topic}>{t(`contact.topics.${topic}`)}</SelectItem>
                     ))}
